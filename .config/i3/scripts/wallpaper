@@ -1,3 +1,7 @@
 #!/usr/bin/env bash
 
-feh --bg-fill "$(sed "$1!d" ~/.config/i3/wallpapers.txt | sed "s|^~|$HOME|")" "$(sed "$2!d" ~/.config/i3/wallpapers.txt | sed "s|^~|$HOME|")"
+if [ $1 == "-" ]; then
+  feh --bg-fill $(find ~/Pictures/Wallpapers/ -type f | shuf -n 1) "$(sed "$2!d" ~/.config/i3/wallpapers.txt | sed "s|^~|$HOME|")"
+else
+  feh --bg-fill "$(sed "$1!d" ~/.config/i3/wallpapers.txt | sed "s|^~|$HOME|")" "$(sed "$2!d" ~/.config/i3/wallpapers.txt | sed "s|^~|$HOME|")"
+fi

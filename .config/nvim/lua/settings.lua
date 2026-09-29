@@ -46,6 +46,8 @@ vim.g.tagbar_silent = 1
 -- Keep signcolumn on by default
 vim.opt.signcolumn = 'yes'
 
+vim.opt.textwidth = 100
+
 -- Decrease update time
 vim.opt.updatetime = 50
 vim.opt.timeoutlen = 300
@@ -55,7 +57,7 @@ vim.opt.completeopt = 'menuone,noselect'
 
 vim.opt.termguicolors = true
 vim.opt.colorcolumn = "100"
-vim.opt.conceallevel = 2
+vim.opt.conceallevel = 0
 vim.opt.wrap = false
 
 -- vim.api.nvim_create_autocmd({ "BufEnter", "BufWinEnter" }, {
@@ -105,6 +107,33 @@ vim.api.nvim_create_autocmd('TextYankPost', {
   end,
   group = highlight_group,
   pattern = '*',
+})
+
+-- Function to disable LSP and syntax for chonky buffers
+local function disable_for_large_buffers()
+  local ok, stats = pcall(vim.loop.fs_stat, vim.api.nvim_buf_get_name(0))
+  if ok and stats and stats.size > 500 * 1024 then -- 500KB
+    vim.cmd("syntax off")
+    vim.diagnostic.enable(false)
+    for _, client in pairs(vim.lsp.get_active_clients({ bufnr = 0 })) do
+      vim.lsp.stop_client(client.id)
+    end
+  end
+end
+
+-- Auto trigger on buffer read
+vim.api.nvim_create_autocmd({ "BufReadPre", "FileReadPre", "BufEnter" }, {
+  callback = disable_for_large_buffers,
+})
+
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = "markdown",
+  callback = function()
+    vim.opt_local.textwidth = 100
+    vim.opt_local.wrap = true
+    vim.opt_local.linebreak = true
+    vim.opt_local.breakindent = true
+  end,
 })
 
 -- vim.keymap.set('n', 'zR', require('ufo').openAllFolds)

@@ -13,6 +13,8 @@ local M = {
     "marksman",
     "tailwindcss-language-server",
     "taplo",
+    "djlint",
+    "qmlls"
   }
 }
 
@@ -59,10 +61,36 @@ function M.rust_setup()
 end
 
 function M.lua_setup()
+  local function get_lazy_plugin_lua_dirs()
+    local lazy_path = vim.fn.stdpath("data") .. "/lazy"
+    local dirs = {}
+    local handle = vim.uv.fs_scandir(lazy_path)
+    if handle then
+      while true do
+        local name, type = vim.uv.fs_scandir_next(handle)
+        if not name then break end
+        if type == "directory" then
+          local plugin_lua_path = lazy_path .. "/" .. name .. "/lua"
+          if vim.fn.isdirectory(plugin_lua_path) == 1 then
+            table.insert(dirs, plugin_lua_path)
+          end
+        end
+      end
+    end
+    return dirs
+  end
+
   vim.lsp.config("lua_ls", {
     settings = {
       Lua = {
-        workspace = { checkThirdParty = false },
+        workspace = {
+          checkThirdParty = false,
+          library = vim.tbl_deep_extend("keep", {
+            vim.env.VIMRUNTIME,
+            vim.fn.stdpath("config"),
+            "/usr/share/lua/5.1/",
+          }, get_lazy_plugin_lua_dirs())
+        },
         telemetry = { enable = false },
       }
     },
@@ -107,6 +135,23 @@ function M.json_setup()
   })
 end
 
+function M.qmlls_setup()
+  vim.lsp.config("qmlls", {
+    cmd = { "/usr/lib/qt6/bin/qmlls", },
+
+    root_dir = function(bufnr, on_dir)
+      local root = vim.fs.root(bufnr, {
+        "Cargo.toml",
+        ".git",
+      })
+
+      if root then
+        on_dir(root)
+      end
+    end,
+  })
+end
+
 function M.setup()
   local registry = require("mason-registry")
   local package_to_lspconfig = {}
@@ -137,6 +182,7 @@ function M.setup()
   M.html_setup()
   M.lua_setup()
   M.json_setup()
+  M.qmlls_setup()
 
   vim.api.nvim_create_autocmd("LspAttach", {
     group = vim.api.nvim_create_augroup("UserLspConfig", {}),
