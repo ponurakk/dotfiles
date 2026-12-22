@@ -1,6 +1,6 @@
 # Original config: https://raw.githubusercontent.com/endeavouros-team/endeavouros-i3wm-setup/main/etc/skel/.config/i3/config
 
-font pango: Iosevka Term Bold 10
+font pango: Iosevka Custom Bold 10
 
 set $mod Mod4
 set $terminal kitty
@@ -155,8 +155,11 @@ bindsym $mod+Shift+r restart
 # bindsym XF86MonBrightnessUp exec xbacklight +10 && notify-send "Brightness - $(xbacklight -get | cut -d '.' -f 1)%"
 # bindsym XF86MonBrightnessDown exec xbacklight -10 && notify-send "Brightness - $(xbacklight -get | cut -d '.' -f 1)%"
 # Backlight setting using dunst osc
-bindsym XF86MonBrightnessUp exec --no-startup-id ~/.config/i3/scripts/volume_brightness.sh brightness_up
-bindsym XF86MonBrightnessDown exec --no-startup-id ~/.config/i3/scripts/volume_brightness.sh brightness_down
+#bindsym XF86MonBrightnessUp exec --no-startup-id ~/.config/i3/scripts/volume_brightness.sh brightness_up
+#bindsym XF86MonBrightnessDown exec --no-startup-id ~/.config/i3/scripts/volume_brightness.sh brightness_down
+
+bindsym XF86MonBrightnessUp exec brightnessctl set +5%
+bindsym XF86MonBrightnessDown exec brightnessctl set 5%-
 
 # change focus
 bindsym $mod+h focus left
@@ -270,26 +273,26 @@ set $ws18 "8:"
 set $ws19 "9: "
 set $ws20 "10:"
 
-workspace $ws1 output LVDS
-workspace $ws2 output VGA-0 DisplayPort-2
-workspace $ws3 output VGA-0 DisplayPort-2
-workspace $ws4 output LVDS
-workspace $ws5 output VGA-0 DisplayPort-2
-workspace $ws6 output LVDS
-workspace $ws7 output VGA-0 DisplayPort-2
-workspace $ws8 output VGA-0 DisplayPort-2
-workspace $ws9 output LVDS
-workspace $ws10 output LVDS
-workspace $ws11 output LVDS
-workspace $ws12 output LVDS
-workspace $ws13 output VGA-0 DisplayPort-2
-workspace $ws14 output LVDS
-workspace $ws15 output LVDS
-workspace $ws16 output LVDS
-workspace $ws17 output LVDS
-workspace $ws18 output LVDS
-workspace $ws19 output LVDS
-workspace $ws20 output LVDS
+workspace $ws1 output LVDS eDP-1
+workspace $ws2 output VGA-0 DisplayPort-2 DP-1-1
+workspace $ws3 output VGA-0 DisplayPort-2 DP-1-1
+workspace $ws4 output LVDS eDP-1
+workspace $ws5 output VGA-0 DisplayPort-2 DP-1-1
+workspace $ws6 output LVDS eDP-1
+workspace $ws7 output VGA-0 DisplayPort-2 DP-1-1
+workspace $ws8 output VGA-0 DisplayPort-2 DP-1-1
+workspace $ws9 output LVDS eDP-1
+workspace $ws10 output LVDS eDP-1
+workspace $ws11 output LVDS eDP-1
+workspace $ws12 output LVDS eDP-1
+workspace $ws13 output VGA-0 DisplayPort-2 DP-1-1
+workspace $ws14 output LVDS eDP-1
+workspace $ws15 output LVDS eDP-1
+workspace $ws16 output LVDS eDP-1
+workspace $ws17 output LVDS eDP-1
+workspace $ws18 output LVDS eDP-1
+workspace $ws19 output LVDS eDP-1
+workspace $ws20 output LVDS eDP-1
 
 ## ws2
 assign [class="(?i)waterfox"] $ws2
@@ -303,6 +306,7 @@ assign [class="Wireshark"] $ws3
 assign [class="Cisterian Numbers"] $ws3
 assign [class="freetube"] $ws3
 assign [class="favlist-desktop"] $ws3
+assign [class="Tk"] $ws3
 
 ## ws4
 assign [class="Spacefm"] $ws4
@@ -372,9 +376,13 @@ exec_always --no-startup-id picom --config  ~/.config/picom.conf
 
 #get auth work with polkit-gnome
 exec --no-startup-id /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1
+exec --no-startup-id lxqt-policykit-agent
+
+exec --no-startup-id /usr/lib/gvfsd
+exec --no-startup-id /usr/lib/gvfs-udisks2-volume-monitor
 
 # default keymap
-# exec setxkbmap pl
+exec setxkbmap pl
 
 # Remove annoying beep
 exec_always xset -b b off
@@ -415,6 +423,8 @@ exec_always --no-startup-id autotiling
 # Request logs
 exec goaccess /var/www/api.access.log -o /var/www/report.html --log-format=COMBINED --real-time-html
 
+exec --no-startup-id flameshot
+
 # Activity Watch
 # exec aw-qt
 
@@ -425,8 +435,11 @@ exec goaccess /var/www/api.access.log -o /var/www/report.html --log-format=COMBI
 # start blueberry app for managing bluetooth devices from tray:
 # exec --no-startup-id blueberry-tray
 
+# bluetooth applet
+exec --no-startup-id blueman-applet
+
 # networkmanager-applet
-# exec --no-startup-id nm-applet
+exec --no-startup-id nm-applet
 
 # clipman-applet
 exec --no-startup-id xfce4-clipman
@@ -456,8 +469,7 @@ for_window [class="Xephyr"] floating disable, border pixel 0
 
 # My
 for_window [class="Cisterian Numbers"] floating enable
-for_window [class="BadApple"] floating enable
-for_window [class="BadApple"] border pixel 0
+for_window [class="BadApple"] floating enable, border pixel 0
 
 # set border of floating window
 for_window [class="urxvt"] border pixel 1
@@ -500,7 +512,7 @@ client.urgent             $urgentred  $urgentred  $white    $yellowbrown  $yello
 ############################################
 
 bar {
-	font pango: Iosevka Term Bold 10
+	font pango: Iosevka Custom Bold 10
 	status_command i3blocks -c ~/.config/i3/i3blocks.conf
 	i3bar_command i3bar --transparency
 	position top
@@ -536,6 +548,8 @@ bindsym $mod+d exec ~/.config/rofi/launchers/type-3/launcher.sh
 # rofi bindings for window menu
 # bindsym $mod+t exec rofi -show window -config ~/.config/rofi/rofidmenu.rasi
 bindsym $mod+t exec ~/.config/rofi/launchers/type-1/launcher.sh
+
+bindsym $mod+p exec ~/.local/bin/pass-frontend
 
 # rofi bindings to manage clipboard (install rofi-greenclip from the AUR)
 # exec --no-startup-id greenclip daemon>/dev/null
