@@ -16,6 +16,10 @@ set -gx PICO_SDK_PATH /usr/share/pico-sdk
 set -gx WINEPREFIX "/home/ponurakk/.wine"
 set -gx TAPLO_CONFIG "$HOME/.config/taplo.toml"
 
+# Use bat as default pager for man
+set -gx MANPAGER "sh -c 'col -bx | bat -l man -p'"
+set -gx MANROFFOPT -c
+
 # Set path
 set -gx PATH "$HOME/.local/bin:$PATH"
 set -gx PATH "$HOME/.cargo/bin:$PATH"
@@ -35,6 +39,8 @@ set -gx PATH "$PATH:$HOME/Applications/bin"
 set -gx PATH "$PATH:$JAVA_HOME/bin"
 set -gx PATH "$PATH:$HOME/Applications/kaitai-struct-compiler-0.11/bin"
 set -gx PATH "/usr/lib/qt6/bin:$PATH"
+set -gx PATH "$HOME/.laravel/bin:$PATH"
+
 
 # Init starship
 starship init fish | source
@@ -115,7 +121,7 @@ end
 
 # execute in nu
 function n
-    nu -c $1
+    nu -c $argv[1]
 end
 
 function medit
