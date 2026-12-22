@@ -29,6 +29,18 @@ vim.keymap.set("v", "K", ":m '<-2<CR>gv=gv")
 -- Escape from terminal
 vim.keymap.set("t", "<Esc>", "<C-\\><C-n>")
 
+vim.keymap.set("n", "M", function()
+  local word = vim.fn.expand("<cword>")
+  vim.fn.system({ "man", "-w", word })
+
+  if vim.v.shell_error ~= 0 then
+    vim.notify("Man page not found: " .. word, vim.log.levels.WARN)
+    return
+  end
+
+  vim.cmd("Man " .. vim.fn.fnameescape(word))
+end, { desc = "Open man page" })
+
 require("which-key").add({
   { "<leader>;", "<cmd>Alpha<CR>",                          desc = "Dashboard",                   icon = icons.ui.Dashboard },
   { "<leader>/", "<Plug>(comment_toggle_linewise_current)", desc = "Comment toggle current line", icon = icons.ui.Comment },

@@ -2,7 +2,7 @@ local icons = require("icons")
 
 return {
   "MeanderingProgrammer/render-markdown.nvim",
-  dependencies = { { "nvim-treesitter/nvim-treesitter", branch = "master" }, "nvim-tree/nvim-web-devicons" },
+  dependencies = { "nvim-tree/nvim-web-devicons" },
   -- dependencies = { "nvim-tree/nvim-web-devicons" },
   ft = "markdown",
   ---@module "render-markdown"

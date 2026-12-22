@@ -1,5 +1,4 @@
 local icons = require("icons")
-local if_nil = vim.F.if_nil
 
 -- https://github.com/nvimdev/dashboard-nvim/wiki/Ascii-Header-Text
 local dashboards = {
@@ -102,7 +101,7 @@ local function button(sc, txt, keybind, keybind_opts)
     hl_shortcut = "Keyword",
   }
   if keybind then
-    keybind_opts = if_nil(keybind_opts, { noremap = true, silent = true, nowait = true })
+    keybind_opts = vim.nonnil(keybind_opts, { noremap = true, silent = true, nowait = true })
     opts.keymap = { "n", sc_, keybind, keybind_opts }
   end
 

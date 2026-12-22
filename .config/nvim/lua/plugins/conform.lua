@@ -11,7 +11,16 @@ return {
       },
       formatters = {
         djlint = {
-          append_args = { "--ignore-blocks", "block,import,extends", "--custom-blocks", "match,when", "--close-void-tags", "--max-blank-lines", "1", "--indent", "2", "--profile", "jinja", "--no-function-formatting", "--max-attribute-length", "120" }
+          append_args = {
+            "--ignore-blocks", "block,import,extends",
+            "--custom-blocks", "match,when",
+            "--close-void-tags",
+            "--max-blank-lines", "1",
+            "--indent", "2",
+            "--profile", "jinja",
+            "--no-function-formatting",
+            "--max-attribute-length", "120"
+          }
         }
       },
       notify_no_formatters = true,

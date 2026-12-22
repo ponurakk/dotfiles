@@ -1,5 +1,6 @@
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
+-- vim.lsp.set_log_level("debug")
 
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 if not vim.loop.fs_stat(lazypath) then
@@ -44,6 +45,7 @@ require("lazy").setup({
   require("plugins.nvim-lspconfig"),
   require("plugins.nvim-telescope"),
   require("plugins.nvim-treesitter"),
+  require("plugins.nvim-treesitter-textobjects"),
   require("plugins.nvim-tree"),
 
   -- "Gui" :P
@@ -65,7 +67,7 @@ require("lazy").setup({
   require("plugins.undotree"),
   require("plugins.gitsigns"),
   require("plugins.guess-indent"),
-  require("plugins.codeium"),
+  -- require("plugins.codeium"),
   require("plugins.colorizer"),
   "christoomey/vim-tmux-navigator",
   "numToStr/Comment.nvim",

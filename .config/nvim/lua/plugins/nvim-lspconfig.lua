@@ -43,5 +43,13 @@ return {
       "pmizio/typescript-tools.nvim",
       ft = "ts",
     },
+
+    init_options = {
+      userLanguages = {
+        eelixir = "html-eex",
+        eruby = "erb",
+        rust = "html",
+      },
+    },
   },
 }

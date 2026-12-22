@@ -65,6 +65,7 @@ return {
     BoldDividerLeft = "",
     BoldDividerRight = "",
     BoldLineLeft = "▎",
+    Book = "",
     BookMark = "",
     BoxChecked = "",
     Buffer = "﬘",
