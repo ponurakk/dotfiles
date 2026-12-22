@@ -47,6 +47,10 @@ return {
       "-g", "!pnpm-lock.yaml",
       "-g", "!package-lock.json",
       "-g", "!lazy-lock.json",
+      "-g", "!.agents/",
+      "-g", "!.claude/",
+      "-g", "!.windsurf/",
+      "-g", "!.codex/",
     }
 
     require("which-key").add({
