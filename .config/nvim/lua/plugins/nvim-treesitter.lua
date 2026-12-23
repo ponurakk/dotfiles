@@ -19,35 +19,34 @@ return {
         "javascript",
         "typescript",
         "bash",
-        "kotlin",
         "sql",
       })
 
-      local parsers = {
-        c = true,
-        cpp = true,
-        lua = true,
-        python = true,
-        rust = true,
-        javascript = true,
-        typescript = true,
-        bash = true,
-        kotlin = true,
-        sql = true,
-      }
+      vim.filetype.add({
+        extension = {
+          ejs = "html",
+          tsx = "typescriptreact",
+          jsx = "javascriptreact",
+        },
+      })
 
       vim.api.nvim_create_autocmd("FileType", {
         callback = function(args)
-          local ft = vim.bo[args.buf].filetype
+          local buf = args.buf
+          local ft = vim.bo[buf].filetype
 
-          if not parsers[ft] then
+          local lang = vim.treesitter.language.get_lang(ft)
+
+          if not lang then
             return
           end
 
-          vim.treesitter.start(args.buf, ft)
+          local ok = pcall(vim.treesitter.start, buf, lang)
 
-          vim.bo[args.buf].indentexpr =
-          "v:lua.require'nvim-treesitter'.indentexpr()"
+          if ok then
+            vim.bo[buf].indentexpr =
+            "v:lua.require'nvim-treesitter'.indentexpr()"
+          end
         end,
       })
     end,

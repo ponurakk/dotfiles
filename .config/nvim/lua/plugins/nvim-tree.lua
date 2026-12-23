@@ -40,7 +40,7 @@ return {
     require("nvim-tree").setup({
       auto_reload_on_write = false,
       disable_netrw = false,
-      hijack_cursor = false,
+      hijack_cursor = true,
       hijack_netrw = true,
       hijack_unnamed_buffer_when_opening = false,
       sort_by = "name",
@@ -75,9 +75,9 @@ return {
       },
       renderer = {
         add_trailing = false,
-        group_empty = false,
+        group_empty = true,
         highlight_git = true,
-        full_name = false,
+        full_name = true,
         highlight_opened_files = "none",
         root_folder_label = ":t",
         indent_width = 2,
@@ -101,6 +101,16 @@ return {
             folder = true,
             folder_arrow = true,
             git = true,
+          },
+          web_devicons = {
+            file = {
+              enable = true,
+              color = true,
+            },
+            folder = {
+              enable = true,
+              color = true,
+            },
           },
           glyphs = {
             default = icons.ui.Text,
