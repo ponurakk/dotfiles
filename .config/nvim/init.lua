@@ -68,6 +68,7 @@ require("lazy").setup({
   require("plugins.gitsigns"),
   require("plugins.guess-indent"),
   -- require("plugins.codeium"),
+  require("plugins.minuet-ai"),
   require("plugins.colorizer"),
   "christoomey/vim-tmux-navigator",
   "numToStr/Comment.nvim",

@@ -132,12 +132,6 @@ M.diagnostics = {
   -- cond = conditions.hide_in_width,
 }
 
-M.codeium = {
-  function()
-    return vim.api.nvim_call_function("codeium#GetStatusString", {})
-  end
-}
-
 M.progress = {
   "progress",
   fmt = function()
@@ -154,38 +148,51 @@ M.timewasted = {
 
 return {
   "nvim-lualine/lualine.nvim",
-  dependencies = { "nvim-tree/nvim-web-devicons" },
-  opts = {
-    options = {
-      icons_enabled = true,
-      theme = theme,
-      component_separators = { left = "", right = "" },
-      section_separators = { left = "", right = "" },
-      always_divide_middle = true,
-      globalstatus = true,
-    },
-    sections = {
-      lualine_a = { M.mode },
-      lualine_b = { M.branch },
-      lualine_c = { M.diff, M.filename },
-      lualine_x = { M.diagnostics, M.codeium, M.timewasted },
-      lualine_y = { M.spaces, M.filetype, M.fileformat, M.treesitter, M.location },
-      lualine_z = { M.progress }
-    },
-    inactive_sections = {
-      lualine_a = {},
-      lualine_b = {},
-      lualine_c = { M.filename },
-      lualine_x = { M.location },
-      lualine_y = {},
-      lualine_z = {}
-    },
-    tabline = {},
-    winbar = {
-      lualine_a = { M.navic },
-      lualine_z = { M.filename },
-    },
-    inactive_winbar = {},
-    extensions = {}
+  dependencies = {
+    "nvim-tree/nvim-web-devicons",
+    "milanglacier/minuet-ai.nvim",
   },
+  config = function()
+    require("lualine").setup({
+      options = {
+        icons_enabled = true,
+        theme = theme,
+        component_separators = { left = "", right = "" },
+        section_separators = { left = "", right = "" },
+        always_divide_middle = true,
+        globalstatus = true,
+      },
+      sections = {
+        lualine_a = { M.mode },
+        lualine_b = { M.branch },
+        lualine_c = { M.diff, M.filename },
+        lualine_x = {
+          {
+            require("minuet.lualine"),
+            display_name = "both",
+            display_on_idle = false,
+          },
+          M.diagnostics,
+          M.timewasted,
+        },
+        lualine_y = { M.spaces, M.filetype, M.fileformat, M.treesitter, M.location },
+        lualine_z = { M.progress }
+      },
+      inactive_sections = {
+        lualine_a = {},
+        lualine_b = {},
+        lualine_c = { M.filename },
+        lualine_x = { M.location },
+        lualine_y = {},
+        lualine_z = {}
+      },
+      tabline = {},
+      winbar = {
+        lualine_a = { M.navic },
+        lualine_z = { M.filename },
+      },
+      inactive_winbar = {},
+      extensions = {}
+    })
+  end
 }
